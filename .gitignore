@@ -77,3 +77,6 @@ Testing/
 **.class
 __pycache__/
 /P/P19 NetBeans/MiPrimerApp/nbproject/private/
+PA 2tv3/P8/usuario/kernel/target/.rustc_info.json
+
+target/
