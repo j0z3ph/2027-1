@@ -16,13 +16,13 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QDial, QMainWindow, QPushButton,
-    QRadioButton, QSizePolicy, QWidget)
+    QRadioButton, QSizePolicy, QSlider, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(309, 325)
+        MainWindow.resize(308, 323)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.btn = QPushButton(self.centralwidget)
@@ -41,6 +41,11 @@ class Ui_MainWindow(object):
         self.led.setEnabled(True)
         self.led.setGeometry(QRect(140, 280, 111, 16))
         self.led.setCheckable(True)
+        self.analog = QSlider(self.centralwidget)
+        self.analog.setObjectName(u"analog")
+        self.analog.setGeometry(QRect(240, 160, 22, 131))
+        self.analog.setMaximum(100)
+        self.analog.setOrientation(Qt.Orientation.Vertical)
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
