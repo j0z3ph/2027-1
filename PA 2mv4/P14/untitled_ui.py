@@ -15,8 +15,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QDial, QLabel, QMainWindow,
-    QPushButton, QSizePolicy, QWidget)
+from PySide6.QtWidgets import (QApplication, QDial, QMainWindow, QPushButton,
+    QRadioButton, QSizePolicy, QSlider, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -35,11 +35,15 @@ class Ui_MainWindow(object):
         self.dial.setObjectName(u"dial")
         self.dial.setGeometry(QRect(60, 140, 171, 111))
         self.dial.setMaximum(255)
-        self.label = QLabel(self.centralwidget)
-        self.label.setObjectName(u"label")
-        self.label.setGeometry(QRect(20, 260, 261, 41))
-        self.label.setFont(font)
-        self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.led = QRadioButton(self.centralwidget)
+        self.led.setObjectName(u"led")
+        self.led.setEnabled(False)
+        self.led.setGeometry(QRect(120, 260, 99, 20))
+        self.analog = QSlider(self.centralwidget)
+        self.analog.setObjectName(u"analog")
+        self.analog.setGeometry(QRect(230, 130, 22, 160))
+        self.analog.setMaximum(100)
+        self.analog.setOrientation(Qt.Orientation.Vertical)
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
@@ -50,6 +54,6 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Ventana", None))
         self.btn.setText(QCoreApplication.translate("MainWindow", u"No Apretar", None))
-        self.label.setText(QCoreApplication.translate("MainWindow", u"No Pushado", None))
+        self.led.setText(QCoreApplication.translate("MainWindow", u"LED", None))
     # retranslateUi
 

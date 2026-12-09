@@ -45,25 +45,36 @@
      <number>255</number>
     </property>
    </widget>
-   <widget class="QLabel" name="label">
+   <widget class="QRadioButton" name="led">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
     <property name="geometry">
      <rect>
-      <x>20</x>
+      <x>120</x>
       <y>260</y>
-      <width>261</width>
-      <height>41</height>
+      <width>99</width>
+      <height>20</height>
      </rect>
     </property>
-    <property name="font">
-     <font>
-      <pointsize>20</pointsize>
-     </font>
-    </property>
     <property name="text">
-     <string>No Pushado</string>
+     <string>LED</string>
     </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignCenter</set>
+   </widget>
+   <widget class="QSlider" name="analog">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>130</y>
+      <width>22</width>
+      <height>160</height>
+     </rect>
+    </property>
+    <property name="maximum">
+     <number>100</number>
+    </property>
+    <property name="orientation">
+     <enum>Qt::Orientation::Vertical</enum>
     </property>
    </widget>
   </widget>
