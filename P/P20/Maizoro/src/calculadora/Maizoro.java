@@ -9,7 +9,7 @@ package calculadora;
  * @author j0z3ph
  */
 public class Maizoro extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Maizoro.class.getName());
 
     /**
@@ -17,6 +17,61 @@ public class Maizoro extends javax.swing.JFrame {
      */
     public Maizoro() {
         initComponents();
+        btn0.addActionListener(this::numerosActionPerformed);
+        btn1.addActionListener(this::numerosActionPerformed);
+        btn2.addActionListener(this::numerosActionPerformed);
+        btn3.addActionListener(this::numerosActionPerformed);
+        btn4.addActionListener(this::numerosActionPerformed);
+        btn5.addActionListener(this::numerosActionPerformed);
+        btn6.addActionListener(this::numerosActionPerformed);
+        btn7.addActionListener(this::numerosActionPerformed);
+        btn8.addActionListener(this::numerosActionPerformed);
+        btn9.addActionListener(this::numerosActionPerformed);
+        btnmas.addActionListener(this::numerosActionPerformed);
+        
+        btnigual.addActionListener(this::igualActionPerformed);
+
+        btnborraruno.addActionListener(this::borrarUnoActionPerformed);
+        btnborrartodo.addActionListener(this::borrarTodoActionPerformed);
+    }
+
+    private void imprimeNumero(String numero) {
+        String original = this.lblpantalla.getText();
+        if (original.equals("0")) {
+            this.lblpantalla.setText(numero);
+        } else {
+            this.lblpantalla.setText(original + numero);
+        }
+        this.lblpantalla2.setText("");
+    }
+
+    private void borraUno() {
+        String original = this.lblpantalla.getText();
+        if (original.length() == 1) {
+            this.lblpantalla.setText("0");
+        } else {
+            original = original.substring(0, original.length() - 1);
+            this.lblpantalla.setText(original);
+        }
+        this.lblpantalla2.setText("");
+    }
+
+    private void igualActionPerformed(java.awt.event.ActionEvent evt) {
+        this.lblpantalla2.setText(this.lblpantalla.getText());
+        this.lblpantalla.setText("Resultado");
+    }
+    
+    private void numerosActionPerformed(java.awt.event.ActionEvent evt) {
+        this.imprimeNumero(evt.getActionCommand());
+    }
+
+    private void borrarUnoActionPerformed(java.awt.event.ActionEvent evt) {
+        this.borraUno();
+    }
+
+    private void borrarTodoActionPerformed(java.awt.event.ActionEvent evt) {
+        this.lblpantalla.setText("0");
+        this.lblpantalla2.setText("");
     }
 
     /**
@@ -29,6 +84,7 @@ public class Maizoro extends javax.swing.JFrame {
     private void initComponents() {
 
         lblpantalla = new javax.swing.JLabel();
+        lblpantalla2 = new javax.swing.JLabel();
         btnborraruno = new javax.swing.JButton();
         btnborrartodo = new javax.swing.JButton();
         btnmodulo = new javax.swing.JButton();
@@ -52,74 +108,112 @@ public class Maizoro extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("La Maizoro");
+        setResizable(false);
+        addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                formKeyPressed(evt);
+            }
+        });
 
         lblpantalla.setBackground(new java.awt.Color(204, 204, 204));
         lblpantalla.setFont(new java.awt.Font("Mi Letra Fea", 0, 48)); // NOI18N
         lblpantalla.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblpantalla.setText("0");
         lblpantalla.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblpantalla.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        lblpantalla.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        lblpantalla.setMixingCutoutShape(null);
         lblpantalla.setOpaque(true);
+        lblpantalla.setSize(new java.awt.Dimension(26, 51));
+
+        lblpantalla2.setBackground(new java.awt.Color(204, 204, 204));
+        lblpantalla2.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
+        lblpantalla2.setForeground(new java.awt.Color(102, 102, 102));
+        lblpantalla2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblpantalla2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        lblpantalla2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        lblpantalla2.setMixingCutoutShape(null);
+        lblpantalla2.setSize(new java.awt.Dimension(26, 51));
 
         btnborraruno.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnborraruno.setText("<-");
+        btnborraruno.setFocusable(false);
 
         btnborrartodo.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnborrartodo.setText("AC");
+        btnborrartodo.setFocusable(false);
 
         btnmodulo.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnmodulo.setText("%");
+        btnmodulo.setFocusable(false);
 
         btnentre.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnentre.setText("÷");
+        btnentre.setFocusable(false);
 
         btn7.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn7.setText("7");
+        btn7.setFocusable(false);
 
         btn8.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn8.setText("8");
+        btn8.setFocusable(false);
 
         btn9.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn9.setText("9");
+        btn9.setFocusable(false);
 
         btnpor.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnpor.setText("X");
+        btnpor.setFocusable(false);
 
         btn4.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn4.setText("4");
+        btn4.setFocusable(false);
 
         btn5.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn5.setText("5");
+        btn5.setFocusable(false);
 
         btn6.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn6.setText("6");
+        btn6.setFocusable(false);
 
         btnmenos.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnmenos.setText("-");
+        btnmenos.setFocusable(false);
 
         btn1.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn1.setText("1");
-        btn1.addActionListener(this::btn1ActionPerformed);
+        btn1.setFocusable(false);
 
         btn2.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn2.setText("2");
+        btn2.setFocusable(false);
 
         btn3.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn3.setText("3");
+        btn3.setFocusable(false);
 
         btnmas.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnmas.setText("+");
+        btnmas.setFocusable(false);
 
         btnsigno.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnsigno.setText("+/-");
+        btnsigno.setFocusable(false);
 
         btn0.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btn0.setText("0");
+        btn0.setFocusable(false);
 
         btnpunto.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnpunto.setText(".");
+        btnpunto.setFocusable(false);
 
         btnigual.setFont(new java.awt.Font("Mi Letra Fea", 0, 24)); // NOI18N
         btnigual.setText("=");
+        btnigual.setFocusable(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -128,18 +222,9 @@ public class Maizoro extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblpantalla, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btn7, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btn8, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btn9, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnpor, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblpantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(btnborraruno, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -172,15 +257,29 @@ public class Maizoro extends javax.swing.JFrame {
                                 .addComponent(btnpunto, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnigual, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(btn7, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btn8, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btn9, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnpor, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblpantalla2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(11, Short.MAX_VALUE)
+                .addComponent(lblpantalla2, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblpantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnborraruno, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnborrartodo, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -210,15 +309,25 @@ public class Maizoro extends javax.swing.JFrame {
                     .addComponent(btn0, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnpunto, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnigual, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btn1ActionPerformed
+    private void formKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_formKeyPressed
+        int key = evt.getKeyCode();
+        IO.println(key);
+        if (key >= 48 && key <= 57) // Es un numero
+        {
+            this.imprimeNumero(String.valueOf(key - 48));
+        } else if (key == 8) {
+            this.borraUno();
+        } else if (key == 27) {
+            this.lblpantalla.setText("0");
+            this.lblpantalla2.setText("");
+        }
+    }//GEN-LAST:event_formKeyPressed
 
     /**
      * @param args the command line arguments
@@ -267,5 +376,6 @@ public class Maizoro extends javax.swing.JFrame {
     private javax.swing.JButton btnpunto;
     private javax.swing.JButton btnsigno;
     private javax.swing.JLabel lblpantalla;
+    private javax.swing.JLabel lblpantalla2;
     // End of variables declaration//GEN-END:variables
 }
