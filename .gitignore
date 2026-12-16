@@ -3,6 +3,7 @@
 !*.*
 
 !Makefile
+!Kbuild
 
 # Prerequisites
 *.d
@@ -49,14 +50,6 @@ build/
 Build/
 build-*/
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
 # Temporary files
 *.tmp
 *.log
@@ -76,8 +69,8 @@ Testing/
 .vscode/
 **.class
 __pycache__/
-/P/P19 NetBeans/MiPrimerApp/nbproject/private/
-PA 2tv3/P8/usuario/kernel/target/.rustc_info.json
 
+
+**/nbproject/private/
 target/
-/P/P20/Maizoro/nbproject/private/
+
